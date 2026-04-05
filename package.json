@@ -1,7 +1,7 @@
 {
   "name": "carybot",
   "version": "1.0.0",
-  "description": "Hyoko Couple Financial Tracker — Telegram Bot",
+  "description": "CaryBot — Telegram Bot",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
