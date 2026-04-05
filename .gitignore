@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.log
+*.json.key
+*-credentials.json
+*service-account*.json
+sonorous-bounty*.json
