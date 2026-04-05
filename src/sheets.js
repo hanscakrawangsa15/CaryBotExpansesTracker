@@ -16,7 +16,21 @@ let sheetsClient = null;
  * Dipanggil sekali saat bot start.
  */
 async function initSheets() {
-  const credentials = JSON.parse(process.env.GOOGLE_CREDENTIALS);
+  const raw = process.env.GOOGLE_CREDENTIALS;
+  if (!raw) throw new Error('GOOGLE_CREDENTIALS environment variable tidak ditemukan');
+
+  // Support dua format: JSON langsung ATAU base64-encoded JSON
+  let credentials;
+  try {
+    credentials = JSON.parse(raw);
+  } catch {
+    // Coba decode base64 dulu
+    try {
+      credentials = JSON.parse(Buffer.from(raw, 'base64').toString('utf8'));
+    } catch {
+      throw new Error('GOOGLE_CREDENTIALS tidak valid (bukan JSON maupun base64)');
+    }
+  }
 
   const auth = new google.auth.GoogleAuth({
     credentials,
