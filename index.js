@@ -425,6 +425,15 @@ async function main() {
   });
 
   console.log('✅ CaryBot aktif dan siap menerima pesan!');
+
+  // HTTP health check server — dibutuhkan Koyeb Web Service agar tidak dianggap crash
+  const PORT = process.env.PORT || 8000;
+  require('http').createServer((_req, res) => {
+    res.writeHead(200);
+    res.end('CaryBot OK');
+  }).listen(PORT, () => {
+    console.log(`🌐 Health check server berjalan di port ${PORT}`);
+  });
 }
 
 process.once('SIGINT',  () => bot.stop('SIGINT'));
